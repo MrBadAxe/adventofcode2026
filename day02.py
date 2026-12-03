@@ -2,15 +2,19 @@ from adventofcode import readFile
 
 pattern = {"r":0, "o":1, "y":2, "g":3, "b":4, "v":5}
 
-def getPart01(input: list[str]) -> str:
+def followProgram(program: str) -> int:
     position = 0
-    robotProgram = input[0]
-    for step in robotProgram:
+    for step in program:
         if position % 6 == pattern[step]:
             position += 6
         else:
             while position % 6 != pattern[step]:
                 position += 1
+    return position
+
+def getPart01(input: list[str]) -> str:
+    robotProgram = input[0]
+    position = followProgram(robotProgram)
     return str(position)
 
 def getPart02(input: list[str]) -> str:
