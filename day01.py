@@ -1,9 +1,4 @@
-def readFile(filename: str) -> list[str]:
-    lines = []
-    with open(filename) as f:
-        for line in f:
-            lines.append(line.strip())
-    return lines
+from adventofcode import readFile
 
 def generateFrequencies(input: list[str]) -> dict[str, int]:
     counts = {}
