@@ -1,5 +1,3 @@
-from collections import OrderedDict
-
 def readFile(filename: str) -> list[str]:
     lines = []
     with open(filename) as f:
