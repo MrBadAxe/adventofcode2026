@@ -17,7 +17,7 @@ class CharGrid:
     def getWidth(self) -> int:
         return self.__width
 
-    def get(self, row: int = -1, col: int = -1, point: tuple(int,int) = (-1,-1)) -> int:
+    def get(self, row: int = -1, col: int = -1, point: tuple(int,int) = (-1,-1)) -> str:
         if (point[0] >= 0 and point[0] < self.getHeight() and point[1] >= 0 and point[1] < self.getWidth()):
             return self.__grid[point[0]][point[1]]
         elif (row >= 0) and (row < self.getHeight()) and (col >= 0) and (col < self.getWidth()):
