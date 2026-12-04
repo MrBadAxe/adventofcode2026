@@ -17,17 +17,21 @@ class CharGrid:
     def getWidth(self) -> int:
         return self.__width
 
-    def get(self, row: int, col: int) -> int:
-        return self.__grid[row][col]
-
-    def get(self, point: tuple(int, int)) -> int:
-        return self.__grid[point[0]][point[1]]
+    def get(self, row: int = -1, col: int = -1, point: tuple(int,int) = (-1,-1)) -> int:
+        if (point[0] >= 0 and point[0] < self.getHeight() and point[1] >= 0 and point[1] < self.getWidth()):
+            return self.__grid[point[0]][point[1]]
+        elif (row >= 0) and (row < self.getHeight()) and (col >= 0) and (col < self.getWidth()):
+            return self.__grid[row][col]
+        else: 
+            return None
     
-    def set(self, row: int, col: int, c: str) -> None:
-        self.__grid[row][col] = c[0]
-
-    def set(self, point: tuple(int, int), c: str) -> None:
-        self.__grid[point[0]][point[1]] = c[0]
+    def set(self, row: int = -1, col: int = -1, point: tuple(int,int) = (-1,-1), c: str = ".") -> None:
+        if (point[0] >= 0 and point[0] < self.getHeight() and point[1] >= 0 and point[1] < self.getWidth()):
+            self.__grid[point[0]][point[1]] = c[0]
+        elif (row >= 0 and row < self.getHeight() and col >= 0 and col < self.getWidth()):
+            self.__grid[row][col] = c[0]
+        else: 
+            pass
 
     def __str__(self) -> str:
         z = ""
