@@ -31,7 +31,31 @@ def removeOuterLayer(grid: dict[str, list[str]]) -> dict[str, list[str]]:
         for edge in markedEdges:
             subgrid[vertex].remove(edge)
     
-    return grid
+    return subgrid
+
+def listOuterLayer(grid: dict[str, list[str]]) -> list[str]:
+    markedVertices = []
+    for vertex in grid.keys():
+        if len(grid[vertex]) < 4:
+            markedVertices.append(vertex)
+    
+    corners = []
+    for vertex in markedVertices:
+        if len(grid[vertex]) == 2:
+            corners.append(vertex)
+    
+    outerLayer = []
+    outerLayer.append(corners[0])
+    markedVertices.remove(corners[0])
+
+    while len(markedVertices) > 0:
+        for vertex in markedVertices:
+            if outerLayer[-1] in grid[vertex]:
+                outerLayer.append(vertex)
+                break
+        markedVertices.remove(outerLayer[-1])
+
+    return outerLayer
 
 def getPart01(input: list[str]) -> str:
     grid = generateLightGrid(input)
