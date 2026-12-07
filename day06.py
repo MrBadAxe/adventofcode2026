@@ -1,4 +1,5 @@
 from adventofcode import readFile
+import math
 
 def generateLightGrid(input: list[str]) -> dict[str, list[str]]:
     grid = {}
@@ -65,6 +66,55 @@ def getPart01(input: list[str]) -> str:
         grid = removeOuterLayer(grid)
     return str(list(grid.keys())[0])
 
+def arrayFromGrid(grid: dict[str, list[str]]) -> list[list[str]]:
+    sideLength = int(math.sqrt(len(grid)))
+    array = []
+    if(sideLength == 1):
+        array += list(grid.keys())
+        return array
+
+    for i in range(sideLength):
+        row = []
+        for j in range(sideLength):
+            row.append(0)
+        array.append(row)
+
+    outerLayer = listOuterLayer(grid)
+    core = arrayFromGrid(removeOuterLayer(grid))
+
+    sl = sideLength - 1
+
+    if len(core) != 1:
+        neighbor1 = outerLayer[1]
+        neighbor2 = outerLayer[-1]
+
+        while(core[0][0] not in grid[neighbor1] or core[0][0] not in grid[neighbor2]):
+            outerLayer = outerLayer[sl:] + outerLayer[:sl]
+            neighbor1 = outerLayer[1]
+            neighbor2 = outerLayer[-1]
+        
+        neighbor3 = outerLayer[sl+1]
+        neighbor4 = outerLayer[sl-1]
+
+        if(core[0][-1] not in grid[neighbor3] or core[0][-1] not in grid[neighbor4]):
+            outerLayer.append(outerLayer[0])
+            del outerLayer[0]
+            outerLayer.reverse()
+
+    for i in range(sl):
+        array[0][0+i] = outerLayer[i]
+        array[i][sl] = outerLayer[i+sl]
+        array[sl][sl-i] = outerLayer[i+(2*sl)]
+        array[sl-i][0] = outerLayer[i+(3*sl)]
+
+    if len(core) == 1:
+        array[1][1] = core[0]
+    else:
+        for i in range(len(core)):
+            for j in range(len(core)):
+                array[i+1][j+1] = core[i][j]
+
+    return array
 def getPart02(input: list[str]) -> str:
     return ""
 
