@@ -115,6 +115,14 @@ def arrayFromGrid(grid: dict[str, list[str]]) -> list[list[str]]:
                 array[i+1][j+1] = core[i][j]
 
     return array
+
+def arrayFind(array: list[list[str]], key: str) -> tuple[int,int]:
+    for rowIndex in range(len(array)):
+        row = array[rowIndex]
+        if key in row:
+            return (rowIndex, row.index(key))
+
+
 def getPart02(input: list[str]) -> str:
     return ""
 
