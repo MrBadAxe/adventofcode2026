@@ -10,8 +10,10 @@ def generateLightGrid(input: list[str]) -> dict[str, list[str]]:
         for edge in edges:
             if edge not in grid:
                 grid[edge] = []
-            grid[vertex].append(edge)
-            grid[edge].append(vertex)
+            if edge not in grid[vertex]:
+                grid[vertex].append(edge)
+            if vertex not in grid[edge]:
+                grid[edge].append(vertex)
     return grid
 
 def removeOuterLayer(grid: dict[str, list[str]]) -> dict[str, list[str]]:
