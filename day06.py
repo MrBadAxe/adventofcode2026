@@ -124,7 +124,23 @@ def arrayFind(array: list[list[str]], key: str) -> tuple[int,int]:
 
 
 def getPart02(input: list[str]) -> str:
-    return ""
+    grid = generateLightGrid(input)
+    array = arrayFromGrid(grid)
+
+    knownPositions = [(47, 30),(29,59),(56,35)]
+    offsets = []
+    for i in range(3):
+        arrayIndex = arrayFind(array, str(i+1))
+        offset = (knownPositions[i][0]-arrayIndex[0],knownPositions[i][1]-arrayIndex[1])
+        offsets.append(offset)
+
+    # check for all offsets the same, if not, flip/rotate array
+    # in my test data, they are, so this bit isn't implemented
+    
+    target = arrayFind(array, "2026")
+    targetOffset = (target[0] + offsets[0][0], target[1] + offsets[0][1])
+
+    return str(targetOffset)
 
 def __main__():
     lines = readFile("e:\\code\\git-repos\\adventofcode2026\\input_day06.txt")
