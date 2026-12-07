@@ -15,20 +15,21 @@ def generateLightGrid(input: list[str]) -> dict[str, list[str]]:
     return grid
 
 def removeOuterLayer(grid: dict[str, list[str]]) -> dict[str, list[str]]:
+    subgrid = grid.copy()
     markedVertices = []
-    for vertex in grid.keys():
-        if len(grid[vertex]) < 4:
+    for vertex in subgrid.keys():
+        if len(subgrid[vertex]) < 4:
             markedVertices.append(vertex)
     for vertex in markedVertices:
-        del grid[vertex]
+        del subgrid[vertex]
 
-    for vertex in grid.keys():
+    for vertex in subgrid.keys():
         markedEdges = []
-        for edge in grid[vertex]:
-            if edge not in grid:
+        for edge in subgrid[vertex]:
+            if edge not in subgrid:
                 markedEdges.append(edge)
         for edge in markedEdges:
-            grid[vertex].remove(edge)
+            subgrid[vertex].remove(edge)
     
     return grid
 
