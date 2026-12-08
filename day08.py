@@ -5,16 +5,12 @@ def getPart01(input: list[str]) -> str:
     pwStart = int(input[1].split(" ")[2])
     pwLen = int(input[2].split(" ")[2])
 
-    print(f"{seed},{pwStart},{pwLen}")
-
     pwField = seed
     step = 1
     while len(pwField) < (pwStart + pwLen):
         substring = pwField[(step - 1):((step * 2) - 1)]
-        print(substring)
         for i in reversed(range(len(substring))):
             pwField += substring[i]
-        print(pwField)
         step += 1
     
     return pwField[pwStart-1:(pwStart+pwLen)-1]
