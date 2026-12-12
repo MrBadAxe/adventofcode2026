@@ -52,3 +52,12 @@ class CharGrid:
             for col in range(self.__width):
                 other.set(col,row,self.get(row,col))
         return other
+
+    def __contains__(self, other) -> bool:
+        match other:
+            case tuple():
+                return (other[0] >= 0 and other[0] < self.__height and other[1] >= 0 and other[1] < self.__width)
+            case str():
+                return reduce(lambda x,y: x or y, [reduce(lambda x,y: x or y, self.__grid[n]) for n in range(self.__height)])
+            case _:
+                return False
