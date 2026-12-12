@@ -2,7 +2,7 @@ from __future__ import annotations
 from functools import reduce
 
 class CharGrid:
-    def __init__(self, x: int, y: int, init: str):
+    def __init__(self, x: int, y: int, init: str = "."):
         self.__height = x
         self.__width = y
         self.__grid = []
