@@ -53,7 +53,7 @@ class CharGrid:
         other = type(self)(self.__height, self.__width, ".")
         for row in range(self.__height):
             for col in range(self.__width):
-                other.set(row,col,self.get(row,col))
+                other.set(row=row,col=col,c=self.get(row,col))
         return other
     
     def transpose(self) -> type(self):
