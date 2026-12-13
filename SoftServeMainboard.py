@@ -24,7 +24,6 @@ class SoftServeMainboard(CharGrid):
                 if cell in self.printTimes.keys():
                     factor = ((col * 1000) + (row + 1))
                     cellPrintTime = (self.printTimes[cell] * factor)
-                    #print(f"{cell}@{(row,col)}: {self.printTimes[cell]}*{factor}={cellPrintTime}")
                     total += cellPrintTime
         return total
 
@@ -59,11 +58,9 @@ class SoftServeMainboard(CharGrid):
                 cell = self.get(point=(row,col))
                 if cell == ".":
                     nsPoints = neighbors((row, col))
-                    #print(f"{(row,col)} -> {nsPoints}")
                     nsCells = {}
                     for n in nsPoints.keys():
                         nsCells[n] = self.get(point=nsPoints[n])
-                    #print(f"{(row,col)} -> {nsCells}")
 
                     opposites = {
                         "n":"s",
@@ -91,7 +88,6 @@ class SoftServeMainboard(CharGrid):
                                 if t in potentialTraces:
                                     potentialTraces.remove(t)
 
-                    #print(f"potential traces: {potentialTraces}")
                     if len(potentialTraces) == 1:
                         grid.set(point=(row,col), c=potentialTraces[0])
                     else:
@@ -99,20 +95,15 @@ class SoftServeMainboard(CharGrid):
                         for dir in nsCells.keys():
                             if nsCells[dir] in connections[dir]:
                                 potentialConnections.append(dir)
-                        
-                        #print(f"potential connections: {potentialConnections}")
                                 
                         if len(potentialConnections) == 2:
-                            #potentialTraces = list(set(connections[opposites[potentialConnections[0]]]) & set(connections[opposites[potentialConnections[1]]]))
                             piece = self.findConnectingPiece(potentialConnections[0], potentialConnections[1])
                             grid.set(point=(row,col), c=piece)
                         else:
                             for dir in nsCells.keys():
                                 if nsCells[dir] == ".":
                                     potentialConnections.append(dir)
-                            #print(f"potential connections + spaces: {potentialConnections}")
                             if len(potentialConnections) == 2:
                                 piece = self.findConnectingPiece(potentialConnections[0], potentialConnections[1])
                                 grid.set(point=(row,col), c=piece)
-        #print(grid)
         return grid

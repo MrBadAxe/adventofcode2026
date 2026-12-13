@@ -8,12 +8,7 @@ def getPart01(input: list[str]) -> str:
             mainboard.set(row=row, col=col, c=input[row][col])
     
     filled = mainboard.fillInAllTraces()
-    #while filled != filled.fillInTraces():
-    #    filled2 = filled.fillInTraces()
-    #    filled = filled2
-
     timeToPrint = filled.timeToPrint()
-    #print(timeToPrint)
     return str(timeToPrint)
 
 def getPart02(input: list[str]) -> str:
