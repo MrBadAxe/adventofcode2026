@@ -39,6 +39,15 @@ class CharGrid:
         for row in range(self.__height):
             z += ("".join(self.__grid[row]) + "\n")
         return z
+
+    def __eq__(self, other) -> bool:
+        if self.__class__.__name__ != other.__class__.__name__:
+            return None
+        for row in range(self.__height):
+            for col in range(self.__width):
+                if self.get(point=(row,col)) != other.get(point=(row,col)):
+                    return False
+        return True
     
     def clone(self) -> CharGrid:
         other = CharGrid(self.__height, self.__width, ".")
