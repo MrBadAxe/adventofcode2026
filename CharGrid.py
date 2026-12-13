@@ -49,15 +49,15 @@ class CharGrid:
                     return False
         return True
     
-    def clone(self) -> CharGrid:
-        other = CharGrid(self.__height, self.__width, ".")
+    def copy(self) -> type(self):
+        other = type(self)(self.__height, self.__width, ".")
         for row in range(self.__height):
             for col in range(self.__width):
                 other.set(row,col,self.get(row,col))
         return other
     
-    def transpose(self) -> CharGrid:
-        other = CharGrid(self.__width, self.__height, ".")
+    def transpose(self) -> type(self):
+        other = type(self)(self.__width, self.__height, ".")
         for row in range(self.__height):
             for col in range(self.__width):
                 other.set(col,row,self.get(row,col))
