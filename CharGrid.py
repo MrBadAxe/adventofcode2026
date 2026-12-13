@@ -28,7 +28,7 @@ class CharGrid:
     
     def set(self, row: int = -1, col: int = -1, point: tuple(int,int) = (-1,-1), c: str = ".") -> None:
         if point in self:
-            self.__grid[point[0]][point[1]] = c[0]
+            self.__grid[int(point[0])][int(point[1])] = c[0]
         elif (row, col) in self:
             self.__grid[row][col] = c[0]
         else: 
