@@ -16,6 +16,25 @@ class SoftServeMainboard(CharGrid):
         "J": 13
     }
 
+    opposites = {
+        "n":"s",
+        "s":"n",
+        "w":"e",
+        "e":"w"
+    }
+    connections = {
+        "n":["F","7","|"],
+        "s":["J","L","|"],
+        "w":["F","L","-"],
+        "e":["J","7","-"]
+    }
+    obstructions = {
+        "n":["J","L","#"],
+        "s":["7","F","#"],
+        "w":["7","J","#"],
+        "e":["F","L","#"]
+    }
+
     def timeToPrint(self) -> int:
         total = 0
         for row in range(self.getHeight()):
@@ -62,29 +81,10 @@ class SoftServeMainboard(CharGrid):
                     for n in nsPoints.keys():
                         nsCells[n] = self.get(point=nsPoints[n])
 
-                    opposites = {
-                        "n":"s",
-                        "s":"n",
-                        "w":"e",
-                        "e":"w"
-                    }
-                    connections = {
-                        "n":["F","7","|"],
-                        "s":["J","L","|"],
-                        "w":["F","L","-"],
-                        "e":["J","7","-"]
-                    }
-                    obstructions = {
-                        "n":["J","L","#"],
-                        "s":["7","F","#"],
-                        "w":["7","J","#"],
-                        "e":["F","L","#"]
-                    }
-
                     potentialTraces = self.traces.copy()
                     for dir in nsCells.keys():
-                        if nsCells[dir] is None or nsCells[dir] in obstructions[dir]:
-                            for t in connections[opposites[dir]]:
+                        if nsCells[dir] is None or nsCells[dir] in self.obstructions[dir]:
+                            for t in self.connections[self.opposites[dir]]:
                                 if t in potentialTraces:
                                     potentialTraces.remove(t)
 
@@ -93,7 +93,7 @@ class SoftServeMainboard(CharGrid):
                     else:
                         potentialConnections = []
                         for dir in nsCells.keys():
-                            if nsCells[dir] in connections[dir]:
+                            if nsCells[dir] in self.connections[dir]:
                                 potentialConnections.append(dir)
                                 
                         if len(potentialConnections) == 2:
